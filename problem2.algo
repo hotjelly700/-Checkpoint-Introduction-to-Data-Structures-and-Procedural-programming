@@ -1,0 +1,41 @@
+PROCEDURE dot_product(v1: ARRAY OF FLOAT, v2: ARRAY OF FLOAT, size: INTEGER)
+VAR
+    k: INTEGER
+BEGIN
+    ps ← 0
+    FOR k ← 1 TO size DO
+        ps ← ps + v1[k] * v2[k]
+    END FOR
+END 
+
+
+ALGORITHM orthogonal
+VAR
+    n, size, i, j: INTEGER
+    v1, v2: ARRAY[1..100] OF FLOAT
+    ps: FLOAT
+
+BEGIN
+    READ (n);
+    
+    READ (size);
+
+    FOR i from 1 TO n DO
+
+        FOR j from 1 TO size DO
+            READ (v1[j]);
+        END FOR
+
+        FOR j from 1 TO size DO
+            READ (v2[j])
+        END FOR
+
+        dot_product(v1, v2, size, ps)
+
+        IF ps = 0 THEN
+            WRITE ("Vectors ", i, " are orthogonal.")
+        ELSE
+            WRITE ("Vectors ", i, " are NOT orthogonal.")
+        END IF
+    END FOR
+END
